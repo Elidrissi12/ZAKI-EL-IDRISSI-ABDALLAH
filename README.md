@@ -8,18 +8,6 @@
   [![Material UI](https://img.shields.io/badge/Material%20UI-5.13.3-blue.svg)](https://mui.com/)
   [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 </div>
-<<<<<<< HEAD
-=======
-<br/># 🚀 Portfolio - ZAKI EL IDRISSI ABDALLAH
-
-<div align="center">
-  <img src="public/images/zak.png" alt="ZAKI EL IDRISSI ABDALLAH" width="200" style="border-radius: 50%;"/>
-  
-  [![React](https://img.shields.io/badge/React-17.0.2-blue.svg)](https://reactjs.org/)
-  [![Styled Components](https://img.shields.io/badge/Styled%20Components-5.3.11-pink.svg)](https://styled-components.com/)
-  [![Material UI](https://img.shields.io/badge/Material%20UI-5.13.3-blue.svg)](https://mui.com/)
-  [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-</div>
 
 ## 📋 Table des matières
 
