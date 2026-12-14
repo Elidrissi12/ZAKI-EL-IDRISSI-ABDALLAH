@@ -1,19 +1,31 @@
 import styled from "@emotion/styled";
 
+export const SectionSubtitle = styled.h3`
+  font-size: 1.1rem;
+  color: #9ca3af;
+  margin: 1.5rem 0 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+`;
+
 export const Card = styled.div`
   display: grid;
   grid-gap: 2rem;
-  margin-bottom: 4rem;
+  margin-bottom: 3rem;
   grid-template-columns: 1fr;
-  padding-bottom: 2rem;
+  padding: 1.5rem 1.5rem 2rem;
   overflow: hidden;
-  border-radius: 10px;
-  box-shadow: 0 5px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-radius: 14px;
+  border: 1px solid
+    ${({ highlight }) =>
+      highlight ? "rgba(99, 102, 241, 0.45)" : "rgba(255, 255, 255, 0.06)"};
+  background: ${({ highlight }) =>
+    highlight
+      ? "linear-gradient(135deg, rgba(99,102,241,0.14), rgba(16,185,129,0.08))"
+      : "rgba(21,20,24,0.85)"};
+  box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.45);
   @media (min-width: 992px) {
     grid-template-columns: 1fr 1fr;
-    border-bottom: 0;
-    padding-bottom: 0;
   }
 `;
 
@@ -53,6 +65,14 @@ export const CardRight = styled.div`
     align-items: flex-start;
     margin-top: 1rem;
   }
+`;
+
+export const CardHeader = styled.div`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 `;
 
 export const BtnGroup = styled.div`
@@ -116,4 +136,16 @@ export const TechCard = styled.div`
   color: rgba(0, 0, 0, 0.815);
   cursor: default;
   box-shadow: 0px 2px 5px rgba(160, 170, 180, 0.6);
+`;
+
+export const FeaturedBadge = styled.span`
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.16);
+  color: #c7d2fe;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(99, 102, 241, 0.35);
 `;

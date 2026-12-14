@@ -2,18 +2,47 @@
 export const ProjectList = [
   {
     img: "/images/plant.png",
-    title: "PlantGuard — Plant Disease Detection",
-    description:
-      "Web application for analyzing and detecting plant diseases from images, with a prediction interface and results visualization.",
+    title: "PlantGuard",
+    description: "Une photo de plante est analysée par un modèle TensorFlow. L’API FastAPI transmet la prédiction à une interface React qui présente le résultat.",
     tech_stack: ["React", "Python", "FastAPI", "TensorFlow"],
     github_url: "https://github.com/Elidrissi12/plant-pfa",
     demo_url: "https://plant-app-elidrissi.vercel.app/",
+    featured: true,
+  },
+  {
+    title: "GreenFund",
+    category: "Financement de projets",
+    description: "L’interface Angular permet à un administrateur de passer en revue les projets en attente et de consulter les transactions. L’API Spring Boot gère les projets et les investissements. Des tests Selenium couvrent la connexion, les routes protégées et la validation d’un projet.",
+    tech_stack: ["Java", "Spring Boot", "Angular", "Selenium"],
+    github_url: "https://github.com/Elidrissi12/greenfund-backend",
+    source_label: "API",
+    related_sources: [
+      { label: "Interface Angular", url: "https://github.com/Elidrissi12/GreenFund-angular" },
+      { label: "Tests Selenium", url: "https://github.com/Elidrissi12/greenfund-selenium-tests" },
+    ],
+  },
+  {
+    title: "SmartSupportAI",
+    category: "Assistance mobile",
+    description: "Une application mobile pour se connecter et consulter ses tickets d’assistance. L’interface en TypeScript s’accompagne d’une API .NET dont le code sépare les règles métier, la logique applicative et l’infrastructure.",
+    tech_stack: ["TypeScript", ".NET", "C#"],
+    github_url: "https://github.com/Elidrissi12/SmartSupportAI",
+    source_label: "API .NET",
+    related_sources: [
+      { label: "Application mobile", url: "https://github.com/Elidrissi12/SmartSupportAI-front" },
+    ],
+  },
+  {
+    title: "BookMyCut",
+    category: "Réservation en salon",
+    description: "Une API de prise de rendez-vous qui relie salons, coiffeurs, prestations et horaires de travail. Elle gère les réservations et leur statut, avec une authentification par jeton JWT.",
+    tech_stack: ["Java", "Spring Boot", "JWT"],
+    github_url: "https://github.com/Elidrissi12/BookMyCut",
   },
   {
     img: "/images/homework.png",
-    title: "Homework Management",
-    description:
-      "Platform for teachers and students to create, submit, track assignments, with alerts and notifications.",
+    title: "Gestion des devoirs",
+    description: "Un espace partagé où les enseignants publient les devoirs et où les élèves déposent leurs réponses. Les notifications facilitent le suivi des remises.",
     tech_stack: ["React", "Node.js", "Express", "MongoDB"],
     github_url: "https://github.com/Elidrissi12/devoir-backend",
     demo_url: "",
@@ -21,29 +50,26 @@ export const ProjectList = [
   },
   {
     img: "/images/umlap.png",
-    title: "UML Class Diagram Editor",
-    description:
-      "Web application to create UML class diagrams where users define classes, attributes, and methods, and automatically generate code in Python, PHP, and Java.",
+    title: "Éditeur de diagrammes UML",
+    description: "Un éditeur pour définir des classes, leurs attributs et leurs méthodes, puis générer le code correspondant en Python, PHP ou Java.",
     tech_stack: ["React"],
-    github_url: "https://github.com/Elidrissi12/plant-pfa",
+    github_url: "https://github.com/Elidrissi12/front-uml",
     demo_url: "https://front-uml-zaki.vercel.app/",
   },
   {
     img: "/images/dalwali.png",
-    title: "Clinident — Dental Clinic Management",
-    description:
-      "Java desktop application for dental clinic management: patient records, appointments, treatment, billing, and staff management with database integration.",
+    title: "Clinident",
+    description: "Une application de bureau qui réunit dossiers patients, rendez-vous, soins et facturation pour un cabinet dentaire.",
     tech_stack: ["Java", "JavaFX", "MySQL"],
-    github_url: "https://github.com/Elidrissi12?tab=repositories",
+    github_url: "https://github.com/Elidrissi12/clinique",
     demo_url: "",
   },
   {
     img: "/images/IMAR.jpg",
     title: "IMAR HOTEL",
-    description:
-      "C# web and desktop application for complete hotel management: rooms, guests, payments, scheduling, reporting, and administration.",
+    description: "Une application web et de bureau pour gérer les chambres, les clients, les paiements et les rapports d’un hôtel.",
     tech_stack: ["C#", ".NET", "ASP.NET Core", "WPF/WinForms", "SQL Server"],
-    github_url: "https://github.com/Elidrissi12?tab=repositories",
+    github_url: "https://github.com/Elidrissi12/hotel",
     demo_url: "",
   },
 ];

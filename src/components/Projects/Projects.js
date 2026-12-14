@@ -1,8 +1,14 @@
 import React from "react";
 import ProjectCard from "./ProjectCard/ProjectCard";
 import { useI18n } from "../../i18n";
+import { ProjectList } from "../../data/ProjectData";
+
 function Projects() {
   const { t } = useI18n();
+
+  const featured = ProjectList.find((project) => project.featured);
+  const others = ProjectList.filter((project) => !project.featured);
+
   return (
     <>
       <svg
@@ -22,8 +28,22 @@ function Projects() {
       </svg>
       <div className="ProjectWrapper" id="projects">
         <div className="Container">
-          <div className="SectionTitle">{t('sections.projects')}</div>
-          <ProjectCard />
+          <div className="SectionTitle">{t("sections.projects")}</div>
+
+          {featured && (
+            <ProjectCard
+              title={t("labels.featured")}
+              projects={[featured]}
+              highlight
+            />
+          )}
+
+          {others.length > 0 && (
+            <ProjectCard
+              title={t("labels.recentProjects")}
+              projects={others}
+            />
+          )}
         </div>
       </div>
     </>

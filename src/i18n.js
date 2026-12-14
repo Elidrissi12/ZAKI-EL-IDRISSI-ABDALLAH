@@ -1,3 +1,4 @@
+import english from "./data/english.json";
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const translations = {
@@ -17,6 +18,10 @@ const translations = {
       about: "About Me",
       certifications: "Certifications",
       contact: "Get In Touch",
+    },
+    labels: {
+      featured: "Featured",
+      recentProjects: "Recent projects",
     },
     hero: {
       greeting: "Hi, I'm ZAKI EL IDRISSI ABDALLAH.",
@@ -69,6 +74,10 @@ const translations = {
       certifications: "Certifications",
       contact: "Contactez-moi",
     },
+    labels: {
+      featured: "À la une",
+      recentProjects: "Projets récents",
+    },
     hero: {
       greeting: "Salut, je suis ZAKI EL IDRISSI ABDALLAH.",
       roles: {
@@ -111,20 +120,23 @@ export function I18nProvider({ children }) {
   const [lang, setLang] = useState(() => {
     try {
       const saved = window?.localStorage?.getItem("lang");
-      return saved || "en";
+      return saved === "en" ? "en" : "fr";
     } catch (_) {
-      return "en";
+      return "fr";
     }
   });
 
   useEffect(() => {
     try {
+      document.documentElement.lang = lang;
+      document.title = "ZAKI EL IDRISSI Abdallah · " + (lang === "fr" ? "Développeur Full Stack" : "Full Stack Developer");
       window?.localStorage?.setItem("lang", lang);
     } catch (_) {
       // ignore storage errors
     }
   }, [lang]);
 
+  const tr = text => lang === "en" ? (english[text] ?? text) : text;
   const toggle = () => setLang((prev) => (prev === "en" ? "fr" : "en"));
 
   const t = useMemo(() => {
@@ -141,7 +153,7 @@ export function I18nProvider({ children }) {
   }, [lang]);
 
   return (
-    <I18nContext.Provider value={{ lang, t, toggle }}>
+    <I18nContext.Provider value={{ lang, t, tr, toggle }}>
       {children}
     </I18nContext.Provider>
   );
@@ -150,5 +162,6 @@ export function I18nProvider({ children }) {
 export function useI18n() {
   return useContext(I18nContext);
 }
+
 
 

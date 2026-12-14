@@ -17,11 +17,12 @@ class ErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
-      return <div style={{ padding: 24 }}>Something went wrong.</div>;
+      return <div style={{ padding: 24 }}>Une erreur est survenue. Rechargez la page pour réessayer.</div>;
     }
     return this.props.children;
   }
 }
 
 export default ErrorBoundary;
+
 

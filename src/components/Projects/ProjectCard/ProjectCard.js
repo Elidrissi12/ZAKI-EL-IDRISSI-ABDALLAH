@@ -1,5 +1,4 @@
 import React from "react";
-import { ProjectList } from "../../../data/ProjectData";
 import {
   Card,
   CardLeft,
@@ -7,52 +6,80 @@ import {
   TechCardContainer,
   TechCard,
   BtnGroup,
+  SectionSubtitle,
+  FeaturedBadge,
+  CardHeader,
 } from "./ProjectCardElements";
 import ScrollAnimation from "react-animate-on-scroll";
-function ProjectCard() {
+import { ProjectList } from "../../../data/ProjectData";
+
+function ProjectCard({ projects = ProjectList, title, highlight = false }) {
   return (
     <>
-      {ProjectList.map((list, index) => (
-        <ScrollAnimation animateIn="fadeInLeft" key={index}>
-          <Card>
-            <CardLeft>
-              <img src={list.img} alt={list.title} loading="lazy" />
-            </CardLeft>
-            <CardRight>
-              <h4>{list.title}</h4>
-              <p>{list.description}</p>
-              <TechCardContainer>
-                {list.tech_stack.map((tech, index) => (
-                  <TechCard key={index}>{tech}</TechCard>
-                ))}
-              </TechCardContainer>
-              <BtnGroup>
-  {list.github_url.length > 0 && (
-    <a
-      className="btn SecondaryBtn btn-shadow"
-      href={list.github_url}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Github
-    </a>
-  )}
-  {list.demo_url.length > 0 && (
-    <a
-      className="btn PrimaryBtn btn-shadow"
-      href={list.demo_url}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Demo ➜
-    </a>
-  )}
-</BtnGroup>
+      {title && <SectionSubtitle>{title}</SectionSubtitle>}
+      {projects.map((project, index) => {
+        const hasDemo = (project.demo_url || "").length > 0;
+        const hasGithub = (project.github_url || "").length > 0;
+        const demoHref = hasDemo
+          ? project.demo_url
+          : hasGithub
+            ? project.github_url
+            : undefined;
+        const demoLabel = hasDemo
+          ? "Demo ➜"
+          : hasGithub
+            ? "View code"
+            : null;
 
-            </CardRight>
-          </Card>
-        </ScrollAnimation>
-      ))}
+        return (
+          <ScrollAnimation
+            animateIn={highlight ? "fadeInUp" : "fadeInLeft"}
+            key={`${project.title}-${index}`}
+          >
+            <Card highlight={highlight || project.featured}>
+              <CardLeft>
+                <img src={project.img} alt={project.title} loading="lazy" />
+              </CardLeft>
+              <CardRight>
+                <CardHeader>
+                  <h4>{project.title}</h4>
+                  {(highlight || project.featured) && (
+                    <FeaturedBadge>Featured</FeaturedBadge>
+                  )}
+                </CardHeader>
+                <p>{project.description}</p>
+                <TechCardContainer>
+                  {project.tech_stack.map((tech, techIndex) => (
+                    <TechCard key={techIndex}>{tech}</TechCard>
+                  ))}
+                </TechCardContainer>
+                <BtnGroup>
+                  {hasGithub && (
+                    <a
+                      className="btn SecondaryBtn btn-shadow"
+                      href={project.github_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Github
+                    </a>
+                  )}
+                  {demoHref && demoLabel && (
+                    <a
+                      className="btn PrimaryBtn btn-shadow"
+                      href={demoHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {demoLabel}
+                    </a>
+                  )}
+                </BtnGroup>
+              </CardRight>
+            </Card>
+          </ScrollAnimation>
+        );
+      })}
     </>
   );
 }
